@@ -1,0 +1,39 @@
+\documentclass[border=8pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\definecolor{ink}{HTML}{191919}\definecolor{soft}{HTML}{666666}\definecolor{line}{HTML}{8a8a8a}
+\definecolor{blue}{HTML}{257DE0}\definecolor{orange}{HTML}{F47230}\definecolor{aqua}{HTML}{00B894}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[
+  box/.style={draw=line,line width=.7pt,rounded corners=3pt,align=center,text=ink,minimum height=1.35cm,inner xsep=8pt,font=\small,fill=white},
+  hyp/.style={box,fill=blue!10,draw=blue},
+  note/.style={align=center,text=soft,font=\footnotesize},
+  ar/.style={-{Stealth[length=2.4mm]},line width=.8pt,draw=line},x=1cm,y=1cm]
+\node[hyp,minimum width=3.6cm] (S) at (0,0) {\textbf{Induction statement $\mathcal S(R)$}\\[2pt]residual and excess\\have size $g_r^{1/2}$ for $r\le R$};
+\node[box] (F) at (5.3,1.6) {\textbf{4. Flow}\\$1/g_r$ grows like $\log r$};
+\node[box] (G) at (5.3,-1.6) {\textbf{5. Good squares}\\Dirichlet, Harnack};
+\node[box] (D) at (9.8,0) {\textbf{6. Density}\\moments are\\powers of $\log r$};
+\node[box] (B) at (14.0,1.6) {\textbf{7. Residual}\\size from the flow};
+\node[box] (E) at (14.0,-1.6) {\textbf{8. Excess}\\contraction};
+\node[hyp,minimum width=3.0cm] (T) at (18.3,0) {\textbf{$\mathcal S(2R)$}\\[2pt]with the same\\constants};
+\draw[ar] (S.east) to[out=0,in=180] (F.west);
+\draw[ar] (S.east) to[out=0,in=180] (G.west);
+\draw[ar] (F.east) to[out=0,in=150] (D.west);
+\draw[ar] (G.east) to[out=0,in=210] (D.west);
+\draw[ar] (F.east) to[out=12,in=168] (B.west);
+\draw[ar] (D.east) to[out=0,in=200] (B.west);
+\draw[ar] (D.east) to[out=0,in=160] (E.west);
+\draw[ar] (B.south) -- (E.north);
+\draw[ar] (B.east) to[out=0,in=150] (T.west);
+\draw[ar] (E.east) to[out=0,in=210] (T.west);
+\draw[ar,draw=blue] (T.south) to[out=-90,in=0] (14.0,-3.5) -- node[below,note] {the scale doubles} (5.3,-3.5) to[out=180,in=-90] (S.south);
+\node[note] (I) at (0,2.35) {\textbf{3. Small scales}\\start at $R=\eta^{-2/5}$};
+\draw[ar] (I.south) -- (S.north);
+\node[note] (O) at (18.3,2.35) {\textbf{9. Theorems A and B}\\all scales};
+\draw[ar] (T.north) -- (O.south);
+\end{tikzpicture}
+\end{document}

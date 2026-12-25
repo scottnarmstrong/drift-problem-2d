@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite the paper. If you use the formalization, please cite this repository as well."
+title: "drift-problem-2d: diffusion in a small random drift in two dimensions, with a Lean 4 formalization"
+type: software
+authors:
+  - family-names: Armstrong
+    given-names: Scott
+  - family-names: Bou-Rabee
+    given-names: Ahmed
+  - family-names: Kuusi
+    given-names: Tuomo
+abstract: >-
+  The paper "Quantitative homogenization of a diffusion in a small random drift in two dimensions",
+  a guide to its proof, and a complete formalization in Lean 4 and Mathlib. For a small stationary
+  random drift in the plane, isotropic in law and with a finite range of dependence, it proves
+  quantitative homogenization of the Dirichlet problem (Theorem A), the logarithmic flow of the
+  running diffusivity and of the strength of the drift, with the constants of the leading order
+  (Theorem B), and the sharpness of the rate of homogenization (Theorem C).
+keywords:
+  - stochastic homogenization
+  - random drift
+  - renormalization group
+  - coarse-graining
+  - critical dimension
+  - Lean
+  - mathlib
+  - formal verification
+license: Apache-2.0
+repository-code: "https://github.com/scottnarmstrong/drift-problem-2d"
+preferred-citation:
+  type: article
+  title: "Quantitative homogenization of a diffusion in a small random drift in two dimensions"
+  authors:
+    - family-names: Armstrong
+      given-names: Scott
+    - family-names: Bou-Rabee
+      given-names: Ahmed
+    - family-names: Kuusi
+      given-names: Tuomo
+  year: 2026
+  url: "https://github.com/scottnarmstrong/drift-problem-2d"
+  notes: "Included as paper/drift-2d.pdf. The paper is © the authors and is not covered by the Apache-2.0 license of the code."

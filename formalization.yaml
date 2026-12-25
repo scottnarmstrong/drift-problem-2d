@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quantitative homogenization of a diffusion in a small random drift in two dimensions"
+  description: >-
+    A Lean 4 / Mathlib formalization of S. Armstrong, A. Bou-Rabee and T. Kuusi,
+    "Quantitative homogenization of a diffusion in a small random drift in two
+    dimensions" (2026, included as paper/drift-2d.pdf). For the equation
+    -Laplace u + eta b . grad u = f in the plane, with a small stationary random
+    drift b which is isotropic in law and has a finite range of dependence, it
+    proves quantitative homogenization of the Dirichlet problem, almost surely at
+    all large scales (Theorem A), the flow of the running diffusivity and of the
+    strength of the drift, with the constants of the leading order in 1/log r
+    (Theorem B), and that the rate of Theorem A is sharp (Theorem C).
+  authors:
+    - "Scott Armstrong"
+    - "Ahmed Bou-Rabee"
+    - "Tuomo Kuusi"
+  responsible_maintainers:
+    - "Scott Armstrong"
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP", "math.PR"]
+  msc2020: ["35B27", "60K37", "60J60", "82B28"]
+
+sources:
+  - title: "Quantitative homogenization of a diffusion in a small random drift in two dimensions"
+    authors:
+      - "Scott Armstrong"
+      - "Ahmed Bou-Rabee"
+      - "Tuomo Kuusi"
+    type: "article"
+    location: "paper/drift-2d.pdf: Theorems A, B, C and 4.1, Propositions 4.2 to 4.11 and 7.14, and the lemmas of Sections 3 to 13"
+    relationship: "formalizes"
+    note: >-
+      lean/docs/correspondence.md maps the statements of the paper to the Lean
+      declarations, and lean/docs/differences.md lists the differences.
+    license: "© the authors, all rights reserved; included for reference, not covered by the Apache-2.0 license of the code"
+    author_endorsement: "participated"
+
+related_formalizations:
+  - id: "https://github.com/scottnarmstrong/CoarseGraining"
+    relationship: "builds-on"
+    note: "Required at commit 310d1a6bab3ba2d398cdaffec32f3c9d4b5a24be. Used in proofs only."
+  - id: "https://github.com/scottnarmstrong/MarkovProcess"
+    relationship: "builds-on"
+    note: "Required at commit 666cda029098a1106914fc9fa7abd1727573284a. Used in proofs only, for the construction of the diffusion."
+
+status:
+  scope: >-
+    Complete. Theorems A, B and C, the estimate (1.3) at a single scale and
+    Proposition 7.14 are proved with everything which they use. The induction
+    (Theorem 4.1), Propositions 4.2 to 4.11 and the lemmas of the paper are
+    formal statements with proofs as well.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "PlanarDrift.TheoremA.proof"
+      file: "lean/PlanarDrift/Proofs/Closing/Common.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "PlanarDrift.TheoremB.proof"
+      file: "lean/PlanarDrift/Proofs/Closing/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "PlanarDrift.TheoremC.proof"
+      file: "lean/PlanarDrift/Proofs/Closing/Sharp2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "PlanarDrift.SingleScale.proof"
+      file: "lean/PlanarDrift/Proofs/Closing/Theorems.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "PlanarDrift.MainTheorems.proof"
+      file: "lean/PlanarDrift/Proofs/Closing/Sharp2.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+    - declaration: "PlanarDrift.MeanDisplacement.proof"
+      file: "lean/PlanarDrift/Proofs/Closing/Variance.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "PlanarDriftComparator.Main.main"
+      file: "lean/Comparator/Main/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "lean/Comparator/Main/comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "claude-opus-5-6"
+        - "claude-sonnet-5-6"
+      framework: "Claude Code, directed by Scott Armstrong."
+      tool_setup: >-
+        Lean 4 and Mathlib, with CoarseGraining and MarkovProcess. The Lean
+        statements of Theorems A, B and C and their definitions were compared
+        with the paper by agents who had not written them, and then fixed.
+      cost:
+        spend_usd: "not separately tracked (subscription-based usage)"
+        hardware: "one shared Linux machine"
+  notes: >-
+    The Lean code was written by the listed models; some background files are
+    adapted from earlier projects to which other models contributed. Every proof
+    is checked by the Lean kernel. The paper was written by AI agents, as its
+    Section 1.7 states.
+
+fidelity:
+  divergences: >-
+    See lean/docs/differences.md for internal statements and proofs, and
+    lean/docs/theorems.md for the main theorems. In the theorems: the bound
+    |b| <= 1 holds at every point; independence is assumed for open sets only;
+    a Lipschitz domain need not be connected; and the diffusion is the solution
+    of the martingale problem.
+
+review:
+  status: "ai-reviewed"
+  notes: >-
+    Lean checks each proof against its formal statement. The statements of the
+    main results were compared with the paper clause by clause by AI agents who
+    had not written them. This is not external peer review.
+
+alignment:
+  namespace: "PlanarDrift"
+  correspondence_table: "lean/docs/correspondence.md"
+  statements:
+    - source: "Theorem A (quantitative homogenization of the Dirichlet problem)"
+      lean: "PlanarDrift.TheoremA.Stmt"
+      module: "PlanarDrift.Statements.Main"
+      status: "proved"
+    - source: "Theorem B (the running diffusivity and the strength of the drift)"
+      lean: "PlanarDrift.TheoremB.Stmt"
+      module: "PlanarDrift.Statements.Main"
+      status: "proved"
+    - source: "Theorem C (the rate of Theorem A is sharp)"
+      lean: "PlanarDrift.TheoremC.Stmt"
+      module: "PlanarDrift.Statements.Main"
+      status: "proved"
+    - source: "Equation (1.3) (the estimate at a single scale)"
+      lean: "PlanarDrift.SingleScale.Stmt"
+      module: "PlanarDrift.Statements.Main"
+      status: "proved"
+    - source: "Proposition 7.14 (mean displacement and variance)"
+      lean: "PlanarDrift.MeanDisplacement.Stmt"
+      module: "PlanarDrift.Statements.Process.Variance"
+      status: "proved"
+
+acknowledgements: >-
+  Built on Lean 4 and Mathlib, and on the formalizations CoarseGraining and
+  MarkovProcess.

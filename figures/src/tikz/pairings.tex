@@ -1,0 +1,45 @@
+\documentclass[border=6pt]{standalone}
+\usepackage{tikz}
+\usepackage{amsmath}
+\pagecolor{white}
+\begin{document}
+\begin{tikzpicture}[x=1cm,y=1cm,
+  A/.style={circle,draw,fill=black,inner sep=1.7pt},
+  B/.style={circle,draw,fill=white,inner sep=1.7pt},
+  bond/.style={thick,->,shorten >=2pt,shorten <=1pt},
+  pair/.style={dashed,shorten >=1.5pt,shorten <=1.5pt},
+  every label/.style={font=\footnotesize,label distance=1pt}]
+% AB|AB
+\begin{scope}[shift={(0,0)}]
+\node[A,label=above:$A$] (a1) at (0,1.1) {}; \node[B,label=above:$B$] (b1) at (1.5,1.1) {};
+\node[A,label=below:$A$] (a2) at (0,0) {}; \node[B,label=below:$B$] (b2) at (1.5,0) {};
+\draw[bond] (a1)--(b1); \draw[bond] (a2)--(b2);
+\draw[pair] (a1)--(a2); \draw[pair] (b1)--(b2);
+\node at (.75,-1) {$AB|AB$}; \node at (.75,-1.5) {$+2$};
+\end{scope}
+% AB|BA
+\begin{scope}[shift={(3.6,0)}]
+\node[A,label=above:$A$] (a1) at (0,1.1) {}; \node[B,label=above:$B$] (b1) at (1.5,1.1) {};
+\node[B,label=below:$B$] (b2) at (0,0) {}; \node[A,label=below:$A$] (a2) at (1.5,0) {};
+\draw[bond] (a1)--(b1); \draw[bond] (b2)--(a2);
+\draw[pair] (a1)--(a2); \draw[pair] (b1)--(b2);
+\node at (.75,-1) {$AB|BA$}; \node at (.75,-1.5) {$-1$};
+\end{scope}
+% A|BAB
+\begin{scope}[shift={(7.2,0)}]
+\node[A,label=above:$A$] (a1) at (1.1,1.1) {};
+\node[B,label=left:$B$] (b1) at (0,0) {}; \node[A,label=above right:$A$] (a2) at (1.1,0) {}; \node[B,label=right:$B$] (b2) at (2.2,0) {};
+\draw[bond] (b1)--(a2); \draw[bond] (a2)--(b2);
+\draw[pair] (a1)--(a2); \draw[pair] (b1) to[out=-45,in=-135] (b2);
+\node at (1.1,-1) {$A|BAB$}; \node at (1.1,-1.5) {$-1$};
+\end{scope}
+% BAB|A
+\begin{scope}[shift={(11.4,0)}]
+\node[B,label=left:$B$] (b1) at (0,1.1) {}; \node[A,label=below right:$A$] (a1) at (1.1,1.1) {}; \node[B,label=right:$B$] (b2) at (2.2,1.1) {};
+\node[A,label=below:$A$] (a2) at (1.1,0) {};
+\draw[bond] (b1)--(a1); \draw[bond] (a1)--(b2);
+\draw[pair] (a1)--(a2); \draw[pair] (b1) to[out=45,in=135] (b2);
+\node at (1.1,-1) {$BAB|A$}; \node at (1.1,-1.5) {$-1$};
+\end{scope}
+\end{tikzpicture}
+\end{document}
