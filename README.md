@@ -161,4 +161,4 @@ Theorems A, B and C, the estimate (1.3) at a single scale and Proposition 7.14, 
 
 ## Citation and license
 
-To cite this work, use [`CITATION.cff`](CITATION.cff). The Lean code and the programs are licensed under the [Apache License 2.0](LICENSE). The paper, the texts and the figures are © the authors and are not covered by this license.
+To cite this work, use [`CITATION.cff`](CITATION.cff). The Lean code and the programs are licensed under the [Apache License 2.0](LICENSE). The paper, the texts and the figures are © the authors, who license them under the [Creative Commons Attribution 4.0 International License](paper/LICENSE) (CC BY 4.0).
